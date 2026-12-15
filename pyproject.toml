@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "single-probe-stress"
-version = "1.0.0"
+version = "1.1.0"
 description = "Probe allocation and recovery of linear stress operators on perforated plates"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -24,6 +24,9 @@ Repository = "https://github.com/Sun1ICE/single-probe-stress"
 
 [tool.setuptools.packages.find]
 include = ["single_probe*"]
+
+[tool.setuptools.package-data]
+single_probe = ["assets.json", "checkpoints.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

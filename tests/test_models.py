@@ -20,6 +20,26 @@ def one_thread():
     torch.set_num_threads(before)
 
 
+def test_published_models_have_factories():
+    from single_probe.weights import catalog
+
+    assert {row.model for row in catalog()} == set(FACTORIES) | {"affine", "fourier"}
+    for row in catalog():
+        assert (row.model == "matrix4") == (row.target == "four")
+
+
+@pytest.mark.parametrize("name", [s for s in FACTORIES if s.startswith("basic_")])
+def test_basic_models_ignore_contour_inputs(name, plate):
+    net = make(name).eval()
+    b = pack([view(plate, False, name)])
+    b["force"] = torch.ones(len(b["x"]), 2)
+    changed = b["x"].clone()
+    changed[:, 61:] += 1.0
+    with torch.inference_mode():
+        torch.testing.assert_close(net(b), net(dict(b, x=changed)), atol=0, rtol=0)
+        assert net.mask.sum().item() == 61
+
+
 @pytest.mark.parametrize("name", sorted(FACTORIES))
 def test_forward_and_backward(name, plate):
     torch.manual_seed(7)

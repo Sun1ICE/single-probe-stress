@@ -7,6 +7,18 @@ from .graphs import Direct, Matrix, MeshGraphNets, stress
 from .operators import DeepONet, GeoOperator
 
 
+class Basic(nn.Module):
+    """Retain the first 61 standardized node channels for the geometry ablation."""
+
+    def __init__(self, factory):
+        super().__init__()
+        self.model = factory()
+        self.register_buffer("mask", torch.arange(108) < 61)
+
+    def forward(self, b):
+        return self.model(dict(b, x=b["x"] * self.mask))
+
+
 class Late(Direct):
     """A nonlinear load decoder on load-free message passing."""
 

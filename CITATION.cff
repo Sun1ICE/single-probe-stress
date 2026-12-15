@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the associated manuscript."
 title: "Single-probe stress recovery"
 type: software
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-15
 license: MIT
 repository-code: "https://github.com/Sun1ICE/single-probe-stress"
@@ -19,3 +19,5 @@ preferred-citation:
       family-names: "Xu"
     - given-names: "Guanghui"
       family-names: "Zhang"
+    - given-names: "Yunfan"
+      family-names: "Jiang"

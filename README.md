@@ -10,7 +10,9 @@
 
 *Two neighboring states supply one load each. At the middle state, the recovered signed field differs from the quadratic finite element reference by 0.85% for this load. The maps show von Mises stress after combining the signed components. [Recreate this example](docs/reproduction.md#recreate-the-figure).*
 
-This is the reference implementation for **Single-probe recovery of linear operators for stress analysis of perforated plates** by Yibing Sun, Kefan Xu and Guanghui Zhang.
+This is the reference implementation for **Single-probe recovery of linear operators for stress analysis of perforated plates** by Yibing Sun, Kefan Xu, Guanghui Zhang and Yunfan Jiang.
+
+[Download pretrained weights](docs/weights.md) | [Reproduce the experiments](docs/reproduction.md) | [Use your own mesh](docs/mesh.md)
 
 - **Probe allocation.** Cycle through coordinate directions on a line, pair nearby geometries, or group plates by minimum diameter. Compute recovery weights and worst-case error bounds for mixed probes.
 - **Registered meshes.** Follow material vertices along a deformation path. Compare nearest-column recovery, linear interpolation and correction of a fixed prior.
@@ -41,9 +43,26 @@ The default run uses 64 observations and 512 separate queries per graph family. 
 
 Run `python examples/check_paper.py` to verify the scalar experiment, the two multidimensional cases in Table 1 and the mixed-probe linear programs.
 
+## Predict with a pretrained model
+
+The [v1.1.0 release](https://github.com/Sun1ICE/single-probe-stress/releases/tag/v1.1.0) provides the fitted models from the study. Start with the linear low-rank operator. Each file includes its own normalization statistics.
+
+**Direct downloads** &nbsp; [Seed 41](https://github.com/Sun1ICE/single-probe-stress/releases/download/v1.1.0/linear_geo_41.pt) | [Seed 42](https://github.com/Sun1ICE/single-probe-stress/releases/download/v1.1.0/linear_geo_42.pt) | [Seed 43](https://github.com/Sun1ICE/single-probe-stress/releases/download/v1.1.0/linear_geo_43.pt)
+
+From the repository root, run the following commands to download one checkpoint, verify its SHA-256 digest, generate a small test set and predict the response to a 2 kN force. On headless Debian or Ubuntu systems, install `libglu1-mesa` if Gmsh cannot load `libGLU.so.1`.
+
+```bash
+python -m pip install -e ".[mesh,learn]"
+python -m single_probe.weights --model linear_geo --seed 41
+python -m single_probe.generate --splits benchmark --out data/example
+python -m single_probe.predict --model weights/linear_geo_41.pt --mesh data/example/benchmark.npz --index 0 --force -1200 1600 --out runs/pretrained.npz
+```
+
+The [weights guide](docs/weights.md) covers the 906 neural checkpoints, four ridge fits and the three-seed evaluation. The [mesh interface](docs/mesh.md) describes how to supply a plate of your own.
+
 ## Train and evaluate a plate model
 
-The short example builds 40 training plates, 19 validation plates and two evaluation sets of 12 plates each. It runs on a CPU. On headless Debian or Ubuntu systems, install `libglu1-mesa` if Gmsh cannot load `libGLU.so.1`.
+The short example builds 40 training plates, 19 validation plates and two evaluation sets of 12 plates each. It runs on a CPU.
 
 ```bash
 python -m pip install -e ".[all]"
@@ -72,10 +91,11 @@ The two low-rank architectures differ in how they introduce the load. In a separ
 
 The examples use small-strain plane stress, isotropic steel, a 1 mm plate, one clamped edge and the opposite loaded edge. The reference solver uses triangular elements. Nodal stresses at a sharp corner can change under refinement. The fixed-patch experiment averages signed stresses on the original support.
 
-The repository provides source code and deterministic generators. It does not bundle the manuscript, archived training arrays, fitted checkpoints or proprietary solver output. The paper used SHELL181 for the 480-plate benchmark. The open workflow computes a constant-strain triangle reference on those same meshes and accepts separately supplied reference columns. [Verification notes](docs/reproduction.md#verification) distinguish the two evaluations.
+The repository provides source code and deterministic generators. Pretrained models are distributed separately as release assets. Manuscript files, archived training arrays and proprietary solver output are excluded. The paper used SHELL181 for the 480-plate benchmark. The open workflow computes a constant-strain triangle reference on those same meshes and accepts separately supplied reference columns. [Verification notes](docs/reproduction.md#verification) distinguish the two evaluations.
 
 | Guide | Contents |
 |---|---|
+| [Pretrained models](docs/weights.md) | Download by experiment and seed, verify checksums and replay predictions |
 | [Reproduction](docs/reproduction.md) | Study commands, sampling, training, evaluation and numerical checks |
 | [Geometry features](docs/features.md) | All 108 node channels and 16 directed-edge channels |
 | [Using your own mesh](docs/mesh.md) | Array shapes, load conventions and inference |

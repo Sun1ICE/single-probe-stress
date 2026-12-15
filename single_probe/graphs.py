@@ -11,6 +11,7 @@ from .mechanics import von_mises
 
 NODE_ONLY = {
     "lno_radial",
+    "lno_odd",
     "affine",
     "fourier",
     "linear_geo",
@@ -35,7 +36,7 @@ def view(c, flipped=False, model="matrix"):
     )
     w = np.bincount(c["tri"].ravel(), np.repeat(twice, 3))
     g.update(area=w / w.sum(), hole=c["hole"], corner=c["corner"], loaded=c["loaded"])
-    if model in NODE_ONLY:
+    if model.removeprefix("basic_") in NODE_ONLY:
         for key in ("src", "dst", "coef", "edge"):
             del g[key]
     g = {k: (v.astype(np.float32) if v.dtype.kind == "f" else v) for k, v in g.items()}

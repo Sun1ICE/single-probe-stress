@@ -79,4 +79,4 @@ The contour GNN multiplies the learned edge gates by the reciprocal receiver deg
 
 [Batch preparation](../single_probe/graphs.py) estimates each node channel's mean and population standard deviation from the selected training nodes in both endpoint orders. It floors each standard deviation at 0.02, subtracts the mean, divides and clips to the interval [-12, 12]. The same statistics apply to validation, test and user meshes.
 
-The network controls mask standardized values. The `mask` contour model keeps channels 1-61. The `local` model adds 62-68 and 82-83. The `centroid` model keeps 1-83. The `free94` low-rank operator excludes 47-60. Zeroing raw contour entries before standardization would produce different inputs.
+The network controls mask standardized values. The `mask` contour model and each `basic_*` model keep channels 1-61. The `local` model adds 62-68 and 82-83. The `centroid` model keeps 1-83. The `free94` low-rank operator excludes 47-60. Zeroing raw contour entries before standardization would produce different inputs.

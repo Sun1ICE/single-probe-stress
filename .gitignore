@@ -24,6 +24,7 @@ output/
 outputs/
 results/
 checkpoints/
+weights/
 *.pt
 *.pth
 *.ckpt

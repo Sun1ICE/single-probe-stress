@@ -1,0 +1,82 @@
+{
+  "linear_geo_41.pt": {
+    "bytes": 855013,
+    "sha256": "f7dcba1db232d0d2013d72401aee88529ea3096390c666a80d3e447881218ef1"
+  },
+  "linear_geo_42.pt": {
+    "bytes": 855013,
+    "sha256": "0e4f90c2cc60deed954cf21a65bf53d4a8daa12745533b7796ffca71a954a80d"
+  },
+  "linear_geo_43.pt": {
+    "bytes": 855013,
+    "sha256": "d66312405dded79813ed784fe8136a9963653b31016d40cede2584880afbd264"
+  },
+  "weights-axial-controls.zip": {
+    "bytes": 31299487,
+    "sha256": "55251c6769e4681ec488cf5a98f0a4242ba53e947511e0730bec3ac542b209b7"
+  },
+  "weights-budget-100.zip": {
+    "bytes": 49924983,
+    "sha256": "37f9701834993275e8db26a78814069ad8900156d165440faf940f3e5efae903"
+  },
+  "weights-budget-200.zip": {
+    "bytes": 50004220,
+    "sha256": "65bb0f5f8736ed437aa5f5a1f2df7f4f431353d56903743042b2b4f2dc88c540"
+  },
+  "weights-budget-2900.zip": {
+    "bytes": 40632226,
+    "sha256": "984486e5a4f2c47ce61991afad56ef62ddccb0ef207db2a532b9ea751bfcaadf"
+  },
+  "weights-budget-400.zip": {
+    "bytes": 50022321,
+    "sha256": "b295f30e4c20c951bb3e3f4a8d626eb9584932a806915c4c8625a38610714688"
+  },
+  "weights-budget-800.zip": {
+    "bytes": 50027778,
+    "sha256": "38f05686301da46dedf407e2127bc1d5aebfe6faa22add48b47e15ce87f6848c"
+  },
+  "weights-comparison.zip": {
+    "bytes": 21066896,
+    "sha256": "2e89a1abc0b58fc3e76d7b77a41b77358baa020b6cde432669cb6740382856f4"
+  },
+  "weights-designs.zip": {
+    "bytes": 56058864,
+    "sha256": "91ada0bd3b1b90357317d64511200e29dc6e9ac82a0406a0a424f4ffa8e04f8b"
+  },
+  "weights-four-mode.zip": {
+    "bytes": 62834842,
+    "sha256": "2e30fc5c9f008f500143e5d32d345197ad09799315f85b4c52ef8b45466605ac"
+  },
+  "weights-geometry.zip": {
+    "bytes": 24689994,
+    "sha256": "98c4619603d39167cdf6e00956c540b489daffaa75aaedf401b3f6b5fb8d7aa1"
+  },
+  "weights-load-laws.zip": {
+    "bytes": 17244446,
+    "sha256": "93c14c9d7101c4a8cfaa0209afa9214a2925031168d32a253a5f97b37135c193"
+  },
+  "weights-paired.zip": {
+    "bytes": 18799081,
+    "sha256": "e7d158d0567af8f16bee45c41ad1eeb71604359c4d129e8aa1e309eea9c4ca97"
+  },
+  "weights-passes-100.zip": {
+    "bytes": 49865856,
+    "sha256": "6b74fd4ed87253edb70420503df337fbc51754f96cecce04ff537e049b768d4c"
+  },
+  "weights-passes-200.zip": {
+    "bytes": 49894418,
+    "sha256": "636f79528fe581586605eb1052ae1ed9010a88f971e22bd0569806d366b28981"
+  },
+  "weights-passes-400.zip": {
+    "bytes": 49933518,
+    "sha256": "2f88b749073f0588f23ba66fd38a805e43ab76c9b5dbaa7b4450214a84f9d3e2"
+  },
+  "weights-passes-800.zip": {
+    "bytes": 49979913,
+    "sha256": "e84bcc1b93aa9f12e4297b9d8acb3bed344214a46c1d8977785ea4f5bf6426bb"
+  },
+  "weights-patches.zip": {
+    "bytes": 19601853,
+    "sha256": "11f02635763aa39382bfcf7391bbb409f90d2cc5d449dbc4f006e64f964fc743"
+  }
+}

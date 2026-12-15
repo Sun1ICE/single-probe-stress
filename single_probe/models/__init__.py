@@ -5,6 +5,7 @@ from functools import partial
 from .boge import BOGEGNN
 from .contour import ContourGNN
 from .controls import (
+    Basic,
     GeoScale,
     Late,
     LinearDeep,
@@ -37,6 +38,7 @@ FACTORIES = {
     "radial": Radial,
     "odd_radial": OddRadial,
     "lno_radial": GeoScale,
+    "lno_odd": partial(GeoScale, odd=True),
     "odd": partial(Paired, "odd"),
     "basis": partial(Paired, "basis"),
     "projodd": partial(Paired, "projodd"),
@@ -46,6 +48,8 @@ FACTORIES = {
     "centroid": partial(Reduced, "centroid"),
     "free94": Mask,
 }
+_BASIC = ("direct", "geo_lno", "linear_geo", "mgn", "linear_mgn", "deeponet", "linear_deep")
+FACTORIES.update({f"basic_{name}": partial(Basic, FACTORIES[name]) for name in _BASIC})
 LINEAR = frozenset(
     (
         "linear_geo",
@@ -59,6 +63,9 @@ LINEAR = frozenset(
         "local",
         "centroid",
         "free94",
+        "basic_linear_geo",
+        "basic_linear_mgn",
+        "basic_linear_deep",
     )
 )
 

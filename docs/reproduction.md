@@ -2,6 +2,8 @@
 
 [Back to the project](../README.md) / [Geometry features](features.md) / [Mesh interface](mesh.md)
 
+To reproduce predictions without training, follow the [pretrained model guide](weights.md). The release includes all three nominal linear low-rank fits and all three quadratic patch priors.
+
 All commands start in the repository root. Use a fresh directory for each run. Keep Python assertions enabled for the solver checks. The base installation runs graph diffusion, optimal recovery and finite element calculations on supplied meshes. Install `.[mesh]` to generate meshes, `.[learn]` for training and inference, or `.[all]` for all examples and tests.
 
 ## Probe recovery and graph diffusion
@@ -73,7 +75,7 @@ The full calculation solves 1,920 geometries and 7,680 traction columns. A given
 - `runs/direct/summary.csv` compares nearest-column and straight-line recovery for budgets of 2, 4, 8 and 16. Straight lines extrapolate outside the measured range. The noise column assumes independent multiplicative errors of standard deviation 1%.
 - `runs/direct/decisions.csv` separates peak loss at the chosen direction, peak magnitude error and hotspot identity. The tolerance audit estimates slopes retrospectively over the 80 states. Those slopes are unavailable when predicting a new state.
 
-To correct a frozen prior, fit a patch model on the training plates and supply its checkpoint. The command accepts multiple checkpoint paths after `--prior`. For the three-seed experiment, train separate fits with seeds 41, 42 and 43.
+To correct a frozen prior, [download the three original patch models](weights.md#correct-a-model-on-registered-paths) or fit a new one using the commands below. The command accepts multiple checkpoint paths after `--prior`. For the three-seed experiment, train separate fits with seeds 41, 42 and 43.
 
 ```bash
 python -m single_probe.train --data data/study --model linear_geo --target q2 --seed 41 --out runs/patch41
@@ -149,11 +151,11 @@ The following values separate original study results from a fresh run of the pub
 
 | Run | Benchmark, SHELL181 | Benchmark, CST | Independent, CST |
 |---|---:|---:|---:|
-| Archived checkpoints, mean of seeds 41-43 | 2.368% | | 2.287% |
+| [Released checkpoints](weights.md#reproduce-the-three-seed-comparison), mean of seeds 41-43 | 2.368% | 2.368% | 2.287% |
 | Fresh 9,280-update fit, seed 41 | 2.376% | 2.376% | 2.303% |
 
-The first row was checked by loading the original fits separately. The second row used the generated study meshes and the training command above with CUDA and device caching. The default open evaluation reproduces the CST workflow. The equality of the two rounded benchmark entries in the second row is specific to this run. Checkpoints and numerical paths can vary with hardware and library versions.
+The first row was checked by loading the original fits separately. The second row used the generated study meshes and the training command above with CUDA and device caching. The default open evaluation reproduces the CST workflow. The two benchmark references give slightly different values before rounding. Checkpoints and numerical paths can vary with hardware and library versions.
 
-The numerical checks compare reported precision on the diffusion tasks and on regenerated paths. They do not assume access to the archived neural weights. For the 24-path correction results in the manuscript, the original three patch models supplied the prior.
+The numerical checks compare reported precision on the diffusion tasks and on regenerated paths. The direct checks run without weights. The 24-path correction results use the three released `q2_linear_geo` fits as priors.
 
 The study-scale check used Python 3.14.7, NumPy 2.5.3, SciPy 1.18.1, Gmsh 4.14.0 and PyTorch 2.11.0. The short workflow and tests were also run with Python 3.11 on CPU.

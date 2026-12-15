@@ -2,6 +2,8 @@
 
 [Back to the project](../README.md) / [Feature definitions](features.md)
 
+With a standalone mesh, install `.[learn]` and download a [pretrained model](weights.md#get-a-checkpoint). Use the mesh path directly in `single_probe.predict`. The generator is optional for this workflow.
+
 ## A standalone mesh
 
 Use an uncompressed or compressed NumPy archive with three arrays. The [mesh reader](../single_probe/mesh.py) accepts both triangle windings and reconstructs the inner loops from the boundary edges.
