@@ -1,6 +1,7 @@
 """Recovery identities, metric designs, and numerical results that need no archive."""
 
 from itertools import combinations
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -136,3 +137,25 @@ def test_diffusion_first_family():
     assert round(means["cyclic"]["kernel"], 2) == 3.50
     assert round(means["random"]["kernel"], 2) == 7.65
     assert round(means["repeat"]["kernel"], 2) == 2.32
+
+
+def test_readme_diffusion_means():
+    """Compare every displayed percentage with the 20-family experiment."""
+    rows = {
+        "Contiguous runs": "runs",
+        "Balanced random": "random",
+        "Block permutation": "block",
+        "Cyclic": "cyclic",
+        "Hadamard mixture": "mixed",
+        "Skewed mixture": "skew",
+        "All four sources at 16 sites": "repeat",
+    }
+    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    _, means = summary()
+    for label, key_name in rows.items():
+        values = means[key_name]
+        fields = [
+            f"{values[key]:.2f}%" if key in values else "-"
+            for key in ("nearest", "kernel", "trend")
+        ]
+        assert f"| {label} | {' | '.join(fields)} |" in readme

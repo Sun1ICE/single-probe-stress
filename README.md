@@ -27,13 +27,16 @@ python -m pip install -e .
 python -m single_probe.diffusion
 ```
 
-With 64 observations on each of 20 graph families, the default run gives the following mean relative field errors. Each family uses 512 separate queries.
+The default run uses 64 observations and 512 separate queries per graph family. The table gives mean relative field errors over 20 families for three estimators in Supplementary Table S2. A dash means that the probe mixes sources, so a nearest observation of a single column is unavailable.
 
 | Source allocation | Nearest column | Kernel | Kernel with fitted trend |
 |---|---:|---:|---:|
-| Cyclic | 4.46% | 3.42% | 1.06% |
+| Contiguous runs | 20.83% | 73.49% | 16.81% |
 | Balanced random | 8.61% | 15.20% | 4.93% |
-| Contiguous runs | 20.32% | 73.49% | 16.81% |
+| Block permutation | 5.27% | 3.42% | 1.29% |
+| Cyclic | 4.46% | 3.42% | 1.06% |
+| Hadamard mixture | - | 3.42% | 1.06% |
+| Skewed mixture | - | 29.06% | 7.51% |
 | All four sources at 16 sites | 4.34% | 2.29% | 0.79% |
 
 Run `python examples/check_paper.py` to verify the scalar experiment, the two multidimensional cases in Table 1 and the mixed-probe linear programs.

@@ -6,7 +6,9 @@ The input to [`encode`](../single_probe/encoding.py) is a conforming triangle me
 
 ## Coordinate convention
 
-The lists below use **one-based channel numbers** and zero-based vertex indices. Express positions in millimeters in the clamp frame, with origin at the midpoint of the clamp. Write `v0, v1, v2, v3` for the four corners in order and `x` for the node. Side `j` connects corner `j` to the next corner modulo four. Its length is `L_j`. Side 1 carries the force and side 3 is clamped.
+Channel numbers start at one, as in Supplementary Section S2.2 and Table S6. The code indexes the four corners from zero. Thus `v0, v1, v2, v3` correspond to `P1, P2, P3, P4` in the paper. Side `j` connects corner `j` to the next corner modulo four. Its length is `L_j`. Side 1 carries the force and side 3 is clamped.
+
+Express each node position `x` in millimeters in the clamp frame. The origin is the midpoint of the clamp. The first axis points into the plate normal to the clamp. The second points from `v0` to `v3`. Reversing the corner list reverses the second axis.
 
 For each side let `h_j` be the nonnegative inward distance to its supporting line. For each corner let `w_j = x - v_j` and `r_j = ||w_j||`. Set `b = max(h_0 + h_2, 1)` and `a = (v1 + v2)/2 - x`. Flatten planar vectors as normal component followed by tangential component.
 
