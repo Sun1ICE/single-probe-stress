@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript."
+title: "Single-probe stress recovery"
+type: software
+version: 1.0.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/Sun1ICE/single-probe-stress"
+authors:
+  - name: "Sun1ICE and contributors"
+preferred-citation:
+  type: unpublished
+  title: "Single-probe recovery of linear operators for stress analysis of perforated plates"
+  year: 2026
+  authors:
+    - given-names: "Yibing"
+      family-names: "Sun"
+    - given-names: "Kefan"
+      family-names: "Xu"
+    - given-names: "Guanghui"
+      family-names: "Zhang"

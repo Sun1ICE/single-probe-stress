@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "single-probe-stress"
+version = "1.0.0"
+description = "Probe allocation and recovery of linear stress operators on perforated plates"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.26", "scipy>=1.12", "threadpoolctl>=3.1"]
+
+[project.optional-dependencies]
+mesh = ["gmsh==4.14.0"]
+learn = ["torch>=2.5.1"]
+plot = ["matplotlib>=3.8"]
+test = ["pytest>=8"]
+all = ["gmsh==4.14.0", "torch>=2.5.1", "matplotlib>=3.8", "pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/Sun1ICE/single-probe-stress"
+
+[tool.setuptools.packages.find]
+include = ["single_probe*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B023"]
+
+[tool.ruff.lint.per-file-ignores]
+# Skip this module before importing optional neural dependencies.
+"tests/test_models.py" = ["E402"]
